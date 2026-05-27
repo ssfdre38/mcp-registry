@@ -1,0 +1,69 @@
+{
+  "servers": [
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "description": "Allows models to read and write files on the host system with strict path approvals.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "{ALLOWED_DIRECTORIES}"],
+      "env_variables": [
+        { "name": "ALLOWED_DIRECTORIES", "description": "Absolute paths allowed to access (comma-separated)", "required": true, "placeholder": "C:\\Users\\admin\\source" }
+      ]
+    },
+    {
+      "id": "google-search",
+      "name": "Google Search",
+      "description": "Enables high-fidelity Google searches and page scraping.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-search"],
+      "env_variables": [
+        { "name": "API_KEY", "description": "Google Search API Key", "required": true, "placeholder": "AIzaSy..." },
+        { "name": "ENGINE_ID", "description": "Google Programmable Search Engine ID (CX)", "required": true, "placeholder": "0123456789..." }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub Integration",
+      "description": "Allows creating, reading, updating issues, pull requests, and files on GitHub repositories.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env_variables": [
+        { "name": "GITHUB_PERSONAL_ACCESS_TOKEN", "description": "GitHub PAT with repo permissions", "required": true, "placeholder": "ghp_..." }
+      ]
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL Database",
+      "description": "Enables querying and interacting with PostgreSQL databases.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "env_variables": [
+        { "name": "DATABASE_URL", "description": "Postgres connection string", "required": true, "placeholder": "postgresql://user:pass@localhost:5432/dbname" }
+      ]
+    },
+    {
+      "id": "puppeteer",
+      "name": "Puppeteer Browser",
+      "description": "Spawns a headless browser to scrape web pages, execute scripts, and take screenshots.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+      "env_variables": []
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite Database Manager",
+      "description": "Allows inspection, schema querying, and read/write interactions with SQLite databases.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite", "--db-path", "{SQLITE_DB_PATH}"],
+      "env_variables": [
+        { "name": "SQLITE_DB_PATH", "description": "Absolute path to SQLite database file", "required": true, "placeholder": "C:\\Users\\admin\\source\\ash-server-cs\\ash_server.db" }
+      ]
+    }
+  ]
+}
